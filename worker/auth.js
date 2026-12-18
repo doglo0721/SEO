@@ -37,7 +37,7 @@ export async function login(db, env, request, payload) {
   const {username,password,setup} = payload;
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   if (!await limit(db,'admin-login:'+await digest(ip),8,900)) return {error:'嘗試次數過多，請稍後再試。',status:429};
-  if (typeof username !== 'string' || typeof password !== 'string' || password.length>128) return {error:'登入資料不正確。',status:401};
+  if (typeof username !== 'string' || typeof password !== 'string') return {error:'登入資料不正確。',status:401};
   let admin = await db.prepare('SELECT * FROM administrators WHERE id=1').first();
   if (!admin && env.ADMIN_SETUP_KEY && env.ADMIN_INITIAL_PASSWORD && username === 'admin' && typeof setup === 'string' && setup.length<=128 &&
       equal(await digest(setup),await digest(env.ADMIN_SETUP_KEY)) && equal(await digest(password),await digest(env.ADMIN_INITIAL_PASSWORD))) {
@@ -55,8 +55,8 @@ export async function login(db, env, request, payload) {
 }
 
 export async function changeCredentials(db, session, {username,current,password,confirmation}) {
-  if (!/^[a-zA-Z0-9_.-]{3,40}$/.test(username ?? '') || typeof current !== 'string' || current.length>128 ||
-      typeof password !== 'string' || password.length<12 || password.length>128 || password!==confirmation || password===current) return '請填寫有效帳號及至少 12 字的新密碼，並確認兩次輸入一致。';
+  if (typeof username !== 'string' || !username.trim() || typeof current !== 'string' ||
+      typeof password !== 'string' || !password.length || password!==confirmation) return '請填寫帳號與新密碼，並確認兩次輸入一致。';
   const admin = await db.prepare('SELECT * FROM administrators WHERE id=1').first();
   if (!admin || !equal(await hash(current,admin.password.split('.')[0]),admin.password)) return '目前密碼錯誤。';
   const [update] = await db.batch([
