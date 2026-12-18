@@ -1,0 +1,34 @@
+:root {color-scheme:dark;--gold:#e6c08b;--surface:#211b21;--border:#5a4644;--bg:#110e13;--text:#f4e9e2}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#301b24,var(--bg) 66%);min-height:100vh;color:var(--text);font-family:system-ui,"PingFang TC",sans-serif}
+.admin-shell,.login-shell{width:min(1120px,calc(100% - 28px));margin:clamp(20px,5vw,64px) auto}
+.login-shell{max-width:440px}
+.panel,dialog{padding:clamp(16px,4vw,30px);border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+dialog{width:min(860px,calc(100% - 24px));max-height:90dvh;color:inherit}
+dialog::backdrop{background:#080609d9}
+.identity,nav,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.identity img{border-radius:50%;object-fit:cover;border:1px solid var(--gold)}
+.identity h1{font-size:clamp(1.1rem,4vw,1.7rem);margin-right:auto}
+nav{padding-block:12px}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}
+button{border:1px solid var(--border);border-radius:8px;padding:9px 13px;background:#352a32;color:var(--text);cursor:pointer;min-height:42px}
+button:hover,button[aria-current=true]{border-color:var(--gold);color:var(--gold)}
+form button[type=submit],#login button{color:#21151a;background:var(--gold);font-weight:700}
+button:disabled{opacity:.55;cursor:wait}
+form{display:grid;gap:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:14px}
+label{display:grid;gap:5px;color:#ebd1bc}
+input,select,textarea{width:100%;min-width:0;border:1px solid var(--border);border-radius:8px;padding:9px;background:#1b151d;color:var(--text);min-height:42px}
+textarea{min-height:80px;resize:vertical}
+input[type=checkbox]{width:auto;min-height:auto}
+.options{display:flex;gap:12px;flex-wrap:wrap;margin:0;border:1px solid var(--border)}
+.options label{display:flex;align-items:center}
+.editor{margin-block-end:24px;padding-block-end:20px;border-bottom:1px solid var(--border)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin-top:14px}
+.card{padding:14px;border:1px solid var(--border);border-radius:12px;overflow-wrap:anywhere}
+.card h3,.card p{margin:0 0 9px}
+.card img{width:100%;height:110px;object-fit:contain;background:#140f15;margin-bottom:8px}
+#preview-content img,.editor img{display:block;max-width:100%;max-height:360px;object-fit:contain}
+#notice{color:var(--gold);white-space:pre-line}
+#notice:empty{display:none}

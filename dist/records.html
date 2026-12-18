@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="黑曼巴先生的收寶紀錄、群內日常與百家樂知識筆記。">
+<title>收寶紀錄｜黑曼巴先生</title>
+<link rel="stylesheet" href="base.css">
+<link rel="icon" href="art/portrait.png"><link rel="stylesheet" href="/studio.css?v=4"><link rel="stylesheet" href="album.css"><script src="/app.js?v=4" defer></script><script src="/experience.js?v=4" defer></script><script src="/chest-model.js?v=2" defer></script>
+<link rel="stylesheet" href="/record-challenge.css?v=4"><script type="module" src="/record-challenge.js"></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="index.html"><img src="art/portrait.png" width="42" height="42" alt=""><span>黑曼巴先生</span></a><nav aria-label="主要導覽"><a href="records.html" aria-current="page">收寶紀錄</a><a href="daily.html">群內日常</a><a href="about.html">關於我</a><a href="notes.html">百家樂知識</a><a href="quiz.html">隨堂小考</a><a href="check-in.html">簽到</a></nav></div></header>
+<main class="wrap inner-page album-page">
+<section id="records" aria-labelledby="records-title">
+  <div class="section-heading"><h2 id="records-title">收寶紀錄</h2></div>
+  <div class="hunt-guide" id="hunt-guide">
+    <p><strong id="hunt-title">本期尋寶</strong><span id="hunt-instruction">翻找畫面裡有「閒 1／莊 6」的藍色牌桌。用箭頭換圖，找到後點大圖。</span></p>
+    <button id="hunt-hint" type="button" aria-expanded="false" aria-controls="hunt-hint-text">給我提示</button>
+    <p id="hunt-hint-text" hidden>先看前 5 張。留意畫面左側的藍色牌桌，牌桌下方有「閒 1 VS 6 莊」。</p>
+    <div class="hunt-social" id="hunt-album-social" hidden></div>
+  </div>
+  <div class="album collection">
+    <button type="button" id="record-challenge-start" aria-haspopup="dialog" aria-controls="record-challenge">
+      <span class="record-challenge-copy">
+        <strong>想知道怎麼抓寶？</strong>
+        <span class="record-challenge-action">點寶箱 <span aria-hidden="true">⟶</span></span>
+      </span>
+      <img src="/art/record-chest-gold.webp" alt="" width="84" height="87">
+    </button>
+    <div class="stage" id="stage">
+      <div class="album-frame">
+        <button class="arrow prev" id="previous" aria-label="上一張">←</button>
+        <button class="shot" id="enlarge" aria-label="放大目前的收寶截圖"><img id="shot" src="media/record-1.jpg" alt="收寶截圖第 1 張" width="588" height="1280"></button>
+        <button class="arrow next" id="next" aria-label="下一張">→</button>
+      </div>
+      <div class="mobile-pages">
+        <button class="arrow" id="mobilePrevious" aria-label="上一張">←</button>
+        <span id="mobileCount" aria-live="polite">01 / 23</span>
+        <button class="arrow" id="mobileNext" aria-label="下一張">→</button>
+      </div>
+    </div>
+    <aside class="album-index" aria-label="收寶紀錄索引">
+      <div class="index-header"><span>收藏索引</span><span class="count" id="count" aria-live="polite">01 / 23</span></div>
+      <div class="album-thumbs" id="albumThumbs"></div>
+      <p class="album-hint">點縮圖跳頁 · 點主圖看原圖</p>
+    </aside>
+  </div>
+</section>
+<div class="page-next"><a href="daily.html">群內日常 <span aria-hidden="true">→</span></a></div></main><footer><div class="wrap">黑曼巴先生 · 群內紀錄與知識筆記</div></footer><dialog id="viewer" aria-label="收寶截圖放大檢視"><div class="controls"><span id="viewerCount" class="count"></span><button id="close" class="close" aria-label="關閉放大畫面">×</button></div><img id="full" alt=""><p id="viewer-guide" class="viewer-guide" role="status"></p><div id="treasure" class="treasure" hidden><button id="claim" type="button">✦ 收下本期寶物</button></div><div class="controls"><button id="fullPrevious" class="close" aria-label="上一張">←</button><button id="fullNext" class="close" aria-label="下一張">→</button></div></dialog><dialog id="record-challenge" aria-labelledby="record-level">
+  <div class="record-challenge-header">
+    <h2 id="record-level" tabindex="-1">收寶影片挑戰</h2>
+    <form method="dialog"><button type="submit" aria-label="關閉影片挑戰">×</button></form>
+  </div>
+  <video controls playsinline preload="none" hidden aria-label="本關影片"></video>
+  <p id="record-challenge-status" role="status" hidden></p>
+  <section id="record-question" hidden aria-labelledby="record-question-title">
+    <h3 id="record-question-title" tabindex="-1">這顆怎麼打？選莊還是閒？</h3>
+    <div id="record-options"></div>
+  </section>
+  <section id="record-reward" hidden aria-labelledby="record-reward-title">
+    <img src="/art/record-chest-gold.webp" alt="" width="105" height="108">
+    <h3 id="record-reward-title" tabindex="-1">答對了！開箱看打法</h3>
+    <p id="record-explanation"></p>
+    <button id="record-challenge-next" type="button">下一關</button>
+  </section>
+</dialog></body></html>

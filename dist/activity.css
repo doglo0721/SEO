@@ -1,0 +1,243 @@
+.daily-activity { max-width: 900px; }
+.activity-panel { padding: clamp(17px,4vw,36px); border: 1px solid #b8876666; border-radius: 12px; background: radial-gradient(ellipse at top right,#3d202b,#171015 68%); }
+.activity-panel h3 { margin: 8px 0; font-size: clamp(1.4rem,5vw,2.4rem); }
+.activity-panel img { display: block; width: 100%; height: auto; margin-top: 19px; border-radius: 6px; }
+.activity-panel [hidden] { display: none !important; }
+.quiz-choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 17px; }
+.quiz-choices button { padding: 10px 8px; color: #fff0e0; border: 1px solid #cda581a0; border-radius: 8px; font-weight: 700; }
+.quiz-bank { background: #692331; }
+.quiz-player { background: #244665; }
+.quiz-choices button:not(:disabled):hover { filter: brightness(1.23); }
+.quiz-choices button:disabled { cursor: default; opacity: .72; }
+#quiz-feedback,#check-status { color: var(--gold); margin: 14px 0 9px; }
+#quiz-review { margin-top: 18px; }
+#quiz-review summary { cursor: pointer; color: var(--gold); }
+#check-registration { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 17px; }
+#check-registration input { width: min(100%,300px); padding: 9px 12px; border: 1px solid #c295776e; border-radius: 6px; color: var(--ink); background: #130d11; font: inherit; }
+#check-button { margin-top: 17px; }
+.activity-note { font-size: .86rem; color: var(--mute); }
+
+.quiz-table {
+  position: relative; margin-top: 18px; padding: 25px 12px 14px; overflow: hidden;
+  border: 1px solid #be8c6194; border-radius: 10px;
+  background: radial-gradient(ellipse at 48% 30%,#50313a,#24151c 72%);
+  box-shadow: inset 0 0 0 4px #201015, inset 0 0 32px #120b10;
+}
+.deal-caption { position: absolute; top: 6px; left: 12px; color: var(--mute); font-size: .74rem; }
+.deal-shoe { position: absolute; top: 8px; right: 19px; width: 47px; height: 27px; transform: skewX(-15deg); border: 1px solid #b48a5c; border-radius: 3px; background: linear-gradient(160deg,#634444,#1a1218 70%); box-shadow: inset 0 -4px #100b10; }
+.deal-sides { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.deal-side { min-height: 136px; display: grid; justify-items: center; align-content: start; border: 1px solid #e2bc8d43; border-radius: 7px; padding: 8px 4px; color: var(--gold); }
+.deal-side strong { font-size: .82rem; margin-top: 4px; }
+.quiz-table[data-winner="player"] .deal-side:first-child,.quiz-table[data-winner="banker"] .deal-side:last-child { border-color: #efcb9a; box-shadow: inset 0 0 22px #e2a9573e; }
+.deal-hand { display: flex; gap: 6px; perspective: 350px; margin-top: 4px; }
+.deal-card {
+  position: relative; display: block; width: clamp(33px,8vw,48px); aspect-ratio: 63 / 88;
+  transform-style: preserve-3d;
+  animation: quiz-deal 1.45s calc(var(--deal-order) * .15s) cubic-bezier(.25,.7,.24,1) both;
+}
+.deal-card > span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 4px; backface-visibility: hidden; }
+.deal-back { border: 2px solid #dab486; background: repeating-conic-gradient(#dfa96932 0 25%,transparent 0 50%) center/7px 7px,#652d40; }
+.deal-face { transform: rotateY(180deg); background: #f4eada; color: #241917; font: 700 clamp(.95rem,2.8vw,1.35rem)/1 Georgia,serif; border: 1px solid #cda675; }
+.deal-face.red { color: #9e2330; }
+@keyframes quiz-deal {
+  0% { opacity: 0; transform: translate(var(--shoe-x),-48px) rotate(17deg) rotateY(0); }
+  17% { opacity: 1; }
+  36%,61% { opacity: 1; transform: translate(0,0) rotateY(0); }
+  88%,100% { opacity: 1; transform: translate(0,0) rotateY(180deg); }
+}
+.deal-side:first-child { --shoe-x: clamp(72px,35vw,325px); }
+.deal-side:last-child { --shoe-x: clamp(35px,11vw,135px); }
+@media (prefers-reduced-motion: reduce) { .deal-card { animation: none; transform: rotateY(180deg); } }
+
+.quiz-edition-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 20px; }
+.quiz-edition-picker label { font-weight: 700; color: var(--gold); }
+.quiz-edition-picker select {
+  width: min(100%, 355px);
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: #21161d;
+  border: 1px solid #c295776e;
+  border-radius: 7px;
+  color-scheme: dark;
+}
+
+.quiz-wallet { display:flex; flex-wrap:wrap; align-items:baseline; gap: .4rem .85rem; margin: 16px 0 10px; color: var(--gold); }
+.quiz-wallet strong { font-size: 1.65rem; font-variant-numeric: tabular-nums; }
+.quiz-wallet span { color: var(--mute); font-size: .84rem; }
+#quiz-bet fieldset { border:0; padding:0; min-width:0; margin: 0 0 12px; }
+#quiz-bet legend { padding: 0 0 6px; }
+.quiz-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.quiz-chips button, #quiz-amount { padding:7px 12px; border:1px solid #bc936d; border-radius:8px; background:#21151d; color:var(--ink); }
+.quiz-chips button[aria-pressed="true"] { background:#eac59a; color:#26141c; }
+#custom-chip { display:block; margin-bottom:12px; }
+#quiz-amount { max-width: 135px; font: inherit; }
+.quiz-choices label { display:block; text-align:center; cursor:pointer; border:1px solid #cda581a0; border-radius:8px; padding:8px; color:#fff0e0; font-weight:700; }
+.quiz-choices label:has(:checked) { outline:2px solid #ffe2a0; outline-offset:2px; }
+.deal-card { animation:none; transform:rotateY(0); }
+.deal-face { visibility:hidden; }
+.quiz-table.flipped .deal-face { visibility:visible; }
+.quiz-table.flipped .deal-card {
+  animation: quiz-turn .54s calc(var(--deal-order) * .18s) ease-in-out both;
+}
+@keyframes quiz-turn { from {transform:rotateY(0)} to {transform:rotateY(180deg)} }
+.quiz-coach { color:var(--ink); width:min(92vw,480px); }
+.quiz-coach::backdrop { background:#0a0509c9; }
+.quiz-coach img { margin:0; width:72px; height:72px; border-radius:50%; object-fit:cover; }
+.quiz-coach button { margin:4px 6px 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .quiz-table.flipped .deal-card { animation:none; transform:rotateY(180deg); }
+}
+#quiz-bet { margin-top:16px; }
+.quiz-coach .social-entries { margin:0 0 16px; }
+.quiz-coach .social-entry img { margin:0; width:30px; height:30px; border-radius:0; }
+.quiz-table .deal-caption { margin:0; }
+
+.quiz-table {
+  padding: 12px 10px 14px;
+  background: #171117;
+  border-color: #87613f;
+}
+.quiz-table .deal-shoe { display:none; }
+.quiz-table .deal-caption { position:static; margin:0 0 7px; text-align:center; }
+.deal-scoreboard { display:grid; grid-template-columns: 1fr 1fr; margin-bottom:8px; gap:4px; }
+.deal-score { display:flex; align-items:center; justify-content:space-between; padding:5px clamp(7px,2vw,22px); border:1px solid #c0a08a60; border-radius:8px; color:#fff8ef; font-weight:800; }
+.deal-score-player { background:#214d70; }
+.deal-score-banker { background:#782b38; }
+.deal-score strong { font-size:clamp(1.45rem,5vw,2.45rem); line-height:1.1; }
+.deal-score small,.quiz-choices small { display:block; font-size:.63rem; letter-spacing:.12em; }
+.quiz-table[data-winner="player"] .deal-score-player,.quiz-table[data-winner="banker"] .deal-score-banker { border-color:#ffe0a3; box-shadow:inset 0 0 10px #ffcc7ea3,0 0 9px #ffcc7e75; }
+.quiz-table .deal-side { min-height:clamp(142px,29vw,208px); align-content:end; padding:7px 2px; }
+.deal-hand { display:grid; grid-template-columns:repeat(2,1fr); grid-template-rows:clamp(40px,8vw,64px) auto; gap:7px; }
+.deal-card { grid-row:2; width:clamp(36px,9.5vw,65px); }
+.deal-third { grid-area:1 / 1 / 2 / 3; align-self:center; justify-self:center; }
+.deal-third > span { rotate:90deg; }
+.deal-card > .deal-face { display:flex; flex-direction:column; gap:2px; justify-content:center; font-size:clamp(1.1rem,4vw,2.15rem); }
+.deal-face strong { font:inherit; }
+.deal-side:first-child .deal-back { background-color:#1e4773; }
+.deal-side:last-child .deal-back { background-color:#662636; }
+.quiz-table.flipped .deal-third { animation-delay:calc((var(--deal-order) - 4) * .18s); }
+.quiz-choices label { min-height:clamp(64px,12vw,92px); display:flex; justify-content:center; align-items:center; gap:8px; font-size:1.2rem; }
+.quiz-chips button { min-height:47px; min-width:47px; border-radius:50%; border:3px dashed #c9aa83; padding:3px; }
+.quiz-chips button[data-chip="custom"] { border-radius:10px; border-style:solid; padding-inline:8px; }
+.quiz-chips button[aria-pressed="true"] { box-shadow:0 0 12px #f5bd6d9e; }
+#quiz-bet [type="submit"] { width:100%; font-weight:750; }
+
+#quiz-choices button { min-height:72px; display:grid; align-content:center; justify-items:center; gap:3px; }
+#quiz-choices button:active { transform:scale(.985); }
+#quiz-choices button strong { color:#ffe2a0; font-size:1.08rem; }
+.quiz-bet-summary { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:10px; }
+.quiz-bet-summary p { margin:0; }
+#bet-clear { background:transparent; color:var(--gold); border:1px solid #a88060; border-radius:6px; padding:5px 8px; }
+#bet-clear:disabled,#quiz-bet [type="submit"]:disabled { opacity:.55; cursor:default; }
+
+.quiz-complete { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 83% 0%,#492a32,#20141c 55%,#171015); }
+.quiz-complete::before { content:""; pointer-events:none; position:absolute; z-index:-1; right:-82px; top:-174px; width:382px; aspect-ratio:1; border:1px solid #b7885833; border-radius:50%; box-shadow:0 0 0 24px #b7885812, 0 0 0 57px #b7885812; }
+.quiz-complete #quiz-question { display:flex; align-items:center; gap:13px; margin-block:11px 5px; }
+.quiz-complete #quiz-question::before { content:"✓"; display:grid; flex:none; place-items:center; width:clamp(35px,7vw,50px); aspect-ratio:1; border:1px solid #e5b87c; color:#f2cc95; border-radius:50%; font:700 1.4rem system-ui; }
+.quiz-complete .quiz-wallet { align-items:center; margin:20px 0 16px; padding:10px 14px; border-block:1px solid #b788584d; }
+.quiz-complete .quiz-wallet span { margin-left:auto; }
+#quiz-review { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:12px; }
+#quiz-review section { margin:0; padding:14px; background:#100c11a3; border:1px solid #c0916245; border-radius:8px; }
+#quiz-review h4 { margin:0 0 8px; color:#f5d1a3; }
+#quiz-review section p { margin:0; color:var(--mute); }
+.quiz-review-actions button { margin-top:12px; }
+.quiz-review-actions button span { margin-left:8px; }
+@media(max-width:620px) {
+  #quiz-review { grid-template-columns:1fr; }
+  .quiz-complete .quiz-wallet span { flex-basis:100%; margin-left:0; }
+}
+
+#practice-road { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:12px; padding:7px 10px; background:#140e15; border:1px solid #8e6b505e; border-radius:7px; color:var(--gold); font-size:.83rem; }
+#practice-road ol { display:flex; flex-wrap:wrap; gap:5px; list-style:none; margin:0; padding:0; }
+#practice-road li { display:grid; place-items:center; width:25px; height:25px; border:1px solid #9f795c; border-radius:50%; color:var(--ink); }
+#practice-road li[data-result="banker"] { background:#782b38; }
+#practice-road li[data-result="player"] { background:#214d70; }
+@media(max-width:600px) {
+  .daily-activity { width:calc(100% - 20px); }
+  .daily-activity section { margin-top:18px; }
+  #quiz-panel { padding:11px; }
+  #quiz-panel #quiz-road { margin-top:9px; }
+  #quiz-panel .quiz-wallet { margin:8px 0; gap:2px 9px; }
+  #quiz-panel .quiz-wallet strong { font-size:1.25rem; }
+  #quiz-panel .quiz-wallet span { font-size:.73rem; }
+  .quiz-table { margin-top:8px; padding:6px; }
+  .quiz-table .deal-side { min-height:105px; padding:4px 2px; }
+  .deal-hand { grid-template-rows:30px auto; gap:4px; }
+  .deal-card { width:clamp(31px,9vw,46px); }
+  .deal-scoreboard { margin-bottom:4px; }
+  .deal-score { padding-block:3px; }
+  .deal-score small { font-size:.53rem; }
+  #quiz-panel #quiz-bet { margin-top:8px; }
+  #quiz-bet fieldset { margin-bottom:6px; }
+  #quiz-bet legend { padding-bottom:2px; font-size:.78rem; }
+  .quiz-chips { gap:4px; }
+  .quiz-chips button { min-width:40px; min-height:40px; font-size:.79rem; border-width:2px; }
+  .quiz-choices { gap:6px; margin-top:0; }
+  #quiz-choices button { min-height:53px; gap:0; padding:3px; }
+  #quiz-choices button small { display:inline; font-size:.54rem; }
+  #quiz-choices button strong { font-size:.9rem; }
+  .quiz-bet-summary { font-size:.86rem; margin-bottom:5px; }
+}
+
+#quiz-bet .quiz-chips { gap: 6px 9px; }
+#quiz-bet .quiz-chips button:not([data-chip="custom"]) {
+  width: clamp(45px, 8vw, 64px); height: clamp(45px, 8vw, 64px);
+  padding: 0 0 3px; border: 0; border-radius: 50%;
+  background: transparent var(--chip-art) center / contain no-repeat;
+  color: #fffaf2; font-weight: 850; line-height: 1;
+  font-size: clamp(.7rem, 2.1vw, .99rem);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px #000d;
+  filter: drop-shadow(0 2px 2px #080408b8);
+}
+#quiz-bet [data-chip="50"] { --chip-art: url('art/quiz-chip-50.svg'); }
+#quiz-bet [data-chip="100"] { --chip-art: url('art/quiz-chip-100.svg'); }
+#quiz-bet [data-chip="200"] { --chip-art: url('art/quiz-chip-200.svg'); }
+#quiz-bet [data-chip="500"] { --chip-art: url('art/quiz-chip-500.svg'); }
+#quiz-bet [data-chip="1000"] { --chip-art: url('art/quiz-chip-1000.svg'); }
+#quiz-bet .quiz-chips button:not([data-chip="custom"])[aria-pressed="true"] { box-shadow: 0 0 0 1.5px #ffdb9f, 0 0 10px #ffc16c9c; }
+#quiz-bet .quiz-chips button[data-chip="custom"] { min-height:44px; align-self:center; }
+@media(max-width:370px) { #quiz-bet .quiz-chips { gap:5px; } }
+
+.quiz-road-open {
+  display: block; width: 100%; padding: 0; margin: 10px 0 16px;
+  border: 0; background: transparent; cursor: zoom-in;
+}
+.quiz-road-open #quiz-road { display: block; width: 100%; max-width: none; height: auto; margin: 0; object-fit: contain; }
+.road-dialog { width: min(1080px, calc(100vw - 20px)); max-height: 92dvh; color: #f4e1ce; background: #191217; border: 1px solid #a87952; padding: 10px; border-radius: 10px; }
+.road-dialog::backdrop { background: #0e0a0de6; }
+.road-controls { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
+.road-controls form { margin-left: auto; }
+.road-controls button { color: inherit; background: #3a252c; border: 1px solid #795747; border-radius: 6px; padding: 7px 11px; }
+.road-scroll { overflow: auto; max-height: 76dvh; overscroll-behavior: contain; touch-action: pan-x pan-y pinch-zoom; }
+.road-stage { position: relative; margin-inline: auto; }
+.road-stage img { position: absolute; top: 50%; left: 50%; max-width: none; display: block; }
+.quiz-choices .quiz-tie { grid-column: 1/-1; color: #d6f3d2; background: linear-gradient(150deg,#17362e,#182421); border-color: #5f9778; }
+#quiz-choices .quiz-player { grid-column: 1; grid-row: 2; }
+#quiz-choices .quiz-bank { grid-column: 2; grid-row: 2; }
+
+.quiz-coach-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.quiz-coach-actions button { margin: 0; }
+@media (max-width: 620px) {
+  #quiz-coach {
+    box-sizing: border-box;
+    width: min(calc(100% - 28px), 480px);
+    max-width: none;
+    max-height: calc(100dvh - 36px);
+    margin: auto;
+    padding: clamp(16px, 5vw, 30px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #quiz-coach > img { width: 60px; height: 60px; }
+  #quiz-coach h3 { margin: 10px 0 12px; font-size: clamp(1.65rem, 7vw, 2.2rem); }
+  #quiz-coach p { font-size: .92rem; line-height: 1.65; }
+  #quiz-coach .social-entries { display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 8px; }
+  #quiz-coach .social-entry { min-width: 0; min-height: 45px; margin: 0; gap: 4px; padding: 6px; font-size: clamp(.68rem, 3vw, .88rem); white-space: nowrap; }
+  #quiz-coach .social-entry img { width: 22px; height: 22px; }
+  #quiz-coach .social-arrow { font-size: .8em; }
+  #quiz-coach .quiz-coach-actions { flex-wrap: nowrap; }
+  #quiz-coach .quiz-coach-actions button { padding-inline: 12px; min-height: 44px; white-space: nowrap; }
+}

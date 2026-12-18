@@ -1,0 +1,22 @@
+.knowledge-library { margin-block: 2rem 3rem; }
+.knowledge-library h2 { margin-block: 1.8rem 1rem; }
+.knowledge-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:1rem; }
+.knowledge-grid .lesson { margin:0; padding:1.25rem; }
+.knowledge-grid .lesson h3 { margin:0 0 .6rem; font-size:1.1rem; }
+.knowledge-grid .lesson p { margin:0; }
+.knowledge-article { max-width:800px; margin-inline:auto; }
+.knowledge-article h1 { font-size:clamp(1.8rem,5vw,3rem); line-height:1.25; margin-block:1.25rem 1rem; }
+.knowledge-article h2 { font-size:1.27rem; margin-block:1.65rem .45rem; }
+.knowledge-article p, .knowledge-article li { max-width:68ch; line-height:1.85; }
+.knowledge-article figure { width:min(100%,480px); margin:1.25rem 0; }
+.knowledge-article figure img { display:block; width:100%; height:auto; border-radius:6px; }
+.knowledge-article figcaption { margin-top:.4rem; color:var(--gold); }
+.knowledge-article a, .knowledge-grid a { text-decoration:underline; text-underline-offset:.2em; }
+.knowledge-grid figure { width:min(100%,240px); margin:0 0 .75rem; }
+.knowledge-grid figure img { display:block; width:100%; height:auto; aspect-ratio:16/9; max-height:135px; object-fit:cover; border-radius:6px; }
+.knowledge-grid figcaption { font-size:.75rem; margin-top:.35rem; }
+.knowledge-grid .lesson > a { display:inline-block; margin-top:.65rem; }
+.knowledge-article table { width:100%; border-collapse:collapse; }
+.knowledge-article th, .knowledge-article td { border-bottom:1px solid #645449; padding:.65rem; text-align:left; }
+.knowledge-article figure img { max-height:255px; object-fit:cover; }
+.knowledge-article figcaption, .knowledge-grid figcaption { overflow-wrap:anywhere; }

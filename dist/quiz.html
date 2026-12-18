@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="黑曼巴先生的收寶紀錄、群內日常與百家樂知識筆記。">
+<title>隨堂小考｜黑曼巴先生</title>
+<link rel="stylesheet" href="base.css">
+<link rel="icon" href="art/portrait.png"><link rel="stylesheet" href="/studio.css?v=4"><script src="/app.js?v=4" defer></script><script src="/experience.js?v=4" defer></script><script src="/chest-model.js?v=2" defer></script>
+<link rel="stylesheet" href="activity.css?v=43">
+<script src="quiz-data.js?v=45" defer></script>
+<script src="baccarat.js" defer></script>
+<script src="activity.js?v=45" defer></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="index.html"><img src="art/portrait.png" width="42" height="42" alt=""><span>黑曼巴先生</span></a><nav aria-label="主要導覽"><a href="records.html">收寶紀錄</a><a href="daily.html">群內日常</a><a href="about.html">關於我</a><a href="notes.html">百家樂知識</a><a href="quiz.html" aria-current="page">隨堂小考</a><a href="check-in.html">簽到</a></nav></div></header>
+<main class="wrap inner-page daily-activity"><section aria-labelledby="quiz-title">
+<div class="section-heading"><h2 id="quiz-title">隨堂小考</h2></div>
+<div class="quiz-edition-picker"><label for="quiz-edition">選擇考試題目</label><select id="quiz-edition"></select></div>
+<article class="activity-panel" id="quiz-panel"><p class="eyebrow" id="quiz-progress"></p>
+<h3 id="quiz-question">這顆你會怎麼打？</h3><p id="quiz-context" class="sub"></p>
+<button class="quiz-road-open" id="quiz-road-open" type="button" hidden aria-label="放大完整路單"><img id="quiz-road" alt=""></button>
+<p id="quiz-road-status" class="sub" role="status" hidden></p>
+<dialog id="road-dialog" class="road-dialog" aria-label="完整路單">
+  <div class="road-controls"><button id="road-zoom-out" type="button" aria-label="縮小">−</button><button id="road-zoom-in" type="button" aria-label="放大">＋</button><button id="road-rotate" type="button">旋轉 90°</button><form method="dialog"><button>關閉</button></form></div>
+  <div class="road-scroll"><div class="road-stage"><img id="road-detail" alt=""></div></div>
+</dialog>
+<p class="quiz-wallet">娛樂點數 <strong id="quiz-balance">10,000</strong> <span>單局限紅 50–10,000 · 練習點數無法兌換</span></p>
+<div id="quiz-table" class="quiz-table" hidden>
+  <span class="deal-shoe" aria-hidden="true"></span>
+  <p class="deal-caption" id="deal-caption">牌面示意</p>
+  <div class="deal-scoreboard">
+    <div class="deal-score deal-score-player"><span>閒家 <small>PLAYER</small></span><strong id="deal-player-score">0</strong></div>
+    <div class="deal-score deal-score-banker"><strong id="deal-banker-score">0</strong><span>莊家 <small>BANKER</small></span></div>
+  </div>
+  <div class="deal-sides">
+    <div class="deal-side"><div id="deal-player" class="deal-hand"></div></div>
+    <div class="deal-side"><div id="deal-banker" class="deal-hand"></div></div>
+  </div>
+</div>
+<form id="quiz-bet">
+  <fieldset class="quiz-chips"><legend>選擇籌碼</legend>
+    <button type="button" data-chip="50">50</button><button type="button" data-chip="100">100</button><button type="button" data-chip="200">200</button><button type="button" data-chip="500">500</button><button type="button" data-chip="1000">1,000</button><button type="button" data-chip="custom">自訂</button>
+  </fieldset>
+  <label id="custom-chip" hidden>自訂點數 <input id="quiz-amount" type="number" min="50" max="10000" step="1" inputmode="numeric"></label>
+  <fieldset id="quiz-choices" class="quiz-choices"><legend>點下注區加籌碼</legend>
+    <button type="button" class="quiz-player" data-bet-side="player"><span>閒家 <small>PLAYER</small></span><strong id="bet-player">0 點</strong></button>
+    <button type="button" class="quiz-bank" data-bet-side="banker"><span>莊家 <small>BANKER</small></span><strong id="bet-banker">0 點</strong></button>
+      <button type="button" class="quiz-tie" data-bet-side="tie" hidden><span>和局 <small>TIE</small></span><strong id="bet-tie">0 點</strong></button>
+  </fieldset>
+  <div class="quiz-bet-summary"><p>本局合計 <strong id="bet-total">0 點</strong></p><button type="button" id="bet-clear">清除下注</button></div>
+  <button class="quest-action" type="submit">確定下注</button>
+</form>
+<button id="quiz-refill" class="quest-action" type="button" hidden>補回 10,000 娛樂點</button>
+<dialog id="quiz-coach" class="activity-panel quiz-coach" aria-labelledby="quiz-coach-title">
+<img src="art/portrait.png" alt="黑曼巴先生" width="72" height="72">
+<h3 id="quiz-coach-title">黑曼巴講評</h3><p id="quiz-coach-copy"></p>
+<p>看不懂這把？也可以問黑曼巴先生。</p><div class="social-entries" aria-label="社群入口">
+  <button class="social-entry social-line" type="button" disabled aria-label="加入 LINE，連結待補"><span class="social-icon"><img src="art/line.svg" alt="" width="30" height="30"></span><span>加入 LINE</span><span class="social-arrow" aria-hidden="true">↗</span></button>
+  <button class="social-entry social-threads" type="button" disabled aria-label="追蹤 Threads，連結待補"><span class="social-icon"><img src="art/threads.svg" alt="" width="30" height="30"></span><span>追蹤 Threads</span><span class="social-arrow" aria-hidden="true">↗</span></button>
+</div>
+<div class="quiz-coach-actions"><button class="quest-action" id="quiz-retry" type="button">重新這把</button>
+<button class="quest-action" id="quiz-continue" type="button">繼續下把</button></div>
+</dialog>
+<p id="quiz-feedback" role="status"></p><button class="quest-action" id="quiz-next" type="button" hidden>下一題 →</button>
+<div id="quiz-review" hidden>
+  <section class="quiz-review-result" aria-labelledby="review-title"><h4 id="review-title">本期結果</h4><p id="quiz-summary"></p></section>
+  <section class="quiz-review-actions" aria-labelledby="review-action-title"><h4 id="review-action-title">再練一次</h4><p>保留目前娛樂點數，從本期第一局開始。</p><button class="quest-action" id="quiz-restart" type="button">重做這一期 <span aria-hidden="true">↻</span></button></section>
+</div>
+</article></section></main><footer><div class="wrap">黑曼巴先生 · 群內紀錄與知識筆記</div></footer></body></html>

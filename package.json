@@ -1,0 +1,1 @@
+{"name":"black-mamba","private":true,"type":"module","scripts":{"build":"node worker/build.js","dev":"node worker/preview.js","start":"node worker/render.js"},"engines":{"node":"24.x"}}
