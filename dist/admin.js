@@ -179,7 +179,7 @@ function security() {
   if(session.mustChange) workspace.append(node('p','首次登入請先設定新密碼，儲存後須重新登入。'));
   workspace.append(formFor('更新登入資料',[
     field('新帳號','username',session.username),field('目前密碼','current','','password'),
-    field('新密碼（至少 12 字）','password','','password'),field('確認新密碼','confirmation','','password')
+    field('新密碼','password','','password'),field('確認新密碼','confirmation','','password')
   ],async values=>{
     await api('security',Object.fromEntries(values)); location.replace('/admin/login');
   }));
